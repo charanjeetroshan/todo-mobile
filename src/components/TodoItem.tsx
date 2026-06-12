@@ -29,6 +29,16 @@ export function TodoItem({ item, onDelete, onComplete }: Props) {
       </View>
    );
 
+   const handleConfirmDelete = () => {
+      setVisible(false);
+      onDelete(item.id);
+   };
+
+   const handleCancelDelete = () => {
+      setVisible(false);
+      swipeableRef.current?.close();
+   };
+
    return (
       <>
          <Swipeable
@@ -81,14 +91,8 @@ export function TodoItem({ item, onDelete, onComplete }: Props) {
             description="This action will permanently remove the todo from your list."
             confirmLabel="Delete"
             cancelLabel="Keep"
-            onConfirm={() => {
-               setVisible(false);
-               onDelete(item.id);
-            }}
-            onCancel={() => {
-               setVisible(false);
-               swipeableRef.current?.close();
-            }}
+            onConfirm={handleConfirmDelete}
+            onCancel={handleCancelDelete}
          />
       </>
    );

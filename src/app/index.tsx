@@ -9,8 +9,9 @@ import { Todo } from "../types";
 export default function Index() {
    const [search, setSearch] = useState("");
    const [todos, setTodos] = useState<Todo[]>(initialTodos);
-
    const searchRef = useRef<TextInput>(null);
+
+   const actualTodos = todos.filter((todo) => todo.title.toLowerCase().includes(search.toLowerCase()));
 
    const clearSearch = () => {
       setSearch("");
@@ -27,7 +28,7 @@ export default function Index() {
 
    return (
       <SafeAreaView className="m-4">
-         <Text className="mb-3 text-2xl font-bold tracking-tight text-zinc-900">Todos</Text>
+         <Text className="mb-3 text-2xl font-bold tracking-tight text-zinc-900">Todo Manager</Text>
 
          <View className="flex-row items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-4 py-3 shadow-sm">
             <View className="h-9 w-9 items-center justify-center rounded-full bg-zinc-100">
@@ -54,7 +55,7 @@ export default function Index() {
          </View>
 
          <FlatList
-            data={todos.filter((todo) => todo.title.toLowerCase().includes(search.toLowerCase()))}
+            data={actualTodos}
             keyExtractor={(item) => item.id}
             renderItem={({ item }) => <TodoItem item={item} onDelete={handleDelete} onComplete={handleComplete} />}
             className="mt-4"
