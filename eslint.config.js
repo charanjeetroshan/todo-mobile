@@ -21,6 +21,7 @@ module.exports = defineConfig([
                endOfLine: "auto",
             },
          ],
+         "react/display-name": "off",
       },
    },
 ]);

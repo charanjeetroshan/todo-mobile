@@ -43,7 +43,8 @@ export function TodoItem({ item, onDelete, onComplete }: Props) {
       <>
          <Swipeable
             ref={swipeableRef}
-            dragOffsetFromRightEdge={40}
+            friction={3}
+            dragOffsetFromRightEdge={50}
             renderRightActions={renderRightActions}
             onSwipeableOpen={handleSwipeOpen}>
             <View className="mb-3 rounded-2xl border border-zinc-200 bg-white px-4 py-3 shadow-sm">
@@ -59,7 +60,7 @@ export function TodoItem({ item, onDelete, onComplete }: Props) {
                         />
                      </View>
 
-                     <View className="flex-1" onTouchEnd={() => onComplete(item.id)}>
+                     <View className="flex-1">
                         <Text
                            className={`text-base font-semibold ${
                               item.completed ? "text-zinc-400 line-through" : "text-zinc-900"
