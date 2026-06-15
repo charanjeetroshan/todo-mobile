@@ -1,6 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useRef, useState } from "react";
 import { Pressable, TextInput, TouchableOpacity, View } from "react-native";
+import { addTodo } from "../store/todo-store";
 import { Todo } from "../types";
 
 type Props = {
@@ -18,11 +19,13 @@ export function AddTodo({ onAddTodo }: Props) {
 
       onAddTodo((prev) => {
          const todos = [...prev];
-         todos.unshift({
+         const newTodo: Todo = {
             id: Date.now().toString(),
             completed: false,
             title: todo,
-         });
+         };
+         todos.unshift(newTodo);
+         addTodo(newTodo);
          return todos;
       });
 
